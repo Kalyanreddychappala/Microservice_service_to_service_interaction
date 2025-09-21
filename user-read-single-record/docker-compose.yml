@@ -1,0 +1,12 @@
+version: '3.5'
+
+services:
+  user-read-single-record:
+    build:
+      context: .
+    image: read-single-record
+    container_name: read-single-record
+    ports:
+      - "9091:9091"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://host.docker.internal:8761/eureka
