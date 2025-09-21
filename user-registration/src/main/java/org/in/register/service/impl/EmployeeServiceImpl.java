@@ -8,6 +8,7 @@ import org.in.register.util.EmployeeUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.reactive.function.client.WebClient;
 @Service
 public class EmployeeServiceImpl implements EmployeeService {
 	
@@ -17,18 +18,50 @@ public class EmployeeServiceImpl implements EmployeeService {
 	private RestTemplate restTemplate;
 	@Autowired
 	private ReadSingleClient readSingleClient;
+	@Autowired
+	private WebClient webClient;
+	
 	@Override
 	public EmployeeDto add(EmployeeDto dto) {
+		//normal method
+		
 		/*
 		 * if(repo.findById(dto.getId()).isPresent()) { throw new
 		 * RuntimeException("Employee Details already Existed: "+dto.getId()); }
 		 * 
 		 */
+		
+		//just create webclient with base url-->step-3
+		//final WebClient webClient=WebClient.create("http://host.docker.internal:9091");
+		
+		//create empty web client-->step-4
+		//final WebClient webClient=WebClient.create();
 	
 		EmployeeDto search=null;
 		try {
-			//search=restTemplate.getForObject("http://host.docker.internal:9091/getemployee/"+dto.getId(), EmployeeDto.class);
-			search=readSingleClient.getData(dto.getId());
+			//-->step-1	
+		  //search=restTemplate.getForObject("http://host.docker.internal:9091/getemployee/"+dto.getId(), EmployeeDto.class);
+
+			
+			//-->step-2		
+			//search=readSingleClient.getData(dto.getId());
+			
+			
+			//step-->3
+			/*
+			 * search=webClient.get() .uri("/getemployee/{id}",dto.getId()) .retrieve()
+			 * .bodyToMono(EmployeeDto.class) .block(); //blocking call since repo is jpa
+			 */
+			
+			//step-->4
+			/*
+			 * search=webClient.get()
+			 * .uri("http://host.docker.internal:9091/getemployee/{id}",dto.getId())
+			 * .retrieve() .bodyToMono(EmployeeDto.class) .block();
+			 */
+			
+			
+			
 		}catch(Exception e) {
 			 // Just log, don’t throw
 	        System.out.println("Lookup service unavailable, continuing with DB save: " + e.getMessage());
