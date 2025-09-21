@@ -61,6 +61,10 @@ public class EmployeeServiceImpl implements EmployeeService {
 			 */
 			
 			
+			search=webClient.get()
+					.uri("/getemployee/{id}",dto.getId())
+					.retrieve()
+					.bodyToMono(EmployeeDto.class).block();
 			
 		}catch(Exception e) {
 			 // Just log, don’t throw
