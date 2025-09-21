@@ -17,6 +17,6 @@ public class GlobalException {
 		Map<String, String> error=new HashMap<>();
 		
 		error.put("message",e.getMessage());
-		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+		return ResponseEntity.status(HttpStatus.BAD_GATEWAY).body(error);
 	}
 }
